@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Future State Journey — Delivery Driver</title>
+<style>
+  :root {
+    --ink: #1a2433;
+    --muted: #5b6b7f;
+    --accent: #0f766e;
+    --accent-soft: #e6f4f2;
+    --line: #d7dee5;
+    --bg: #f7f9fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 32px;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+  }
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  header h1 {
+    font-size: 24px;
+    margin: 0 0 4px;
+  }
+  header .sub {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .context {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    font-size: 13px;
+  }
+  .context div strong {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .timeline {
+    position: relative;
+    display: flex;
+    gap: 0;
+    margin-bottom: 32px;
+  }
+  .stage {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 16px;
+    position: relative;
+    font-size: 13px;
+  }
+  .stage + .stage { margin-left: 28px; }
+  .stage::after {
+    content: "→";
+    position: absolute;
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 20px;
+    font-weight: bold;
+  }
+  .stage:last-child::after { content: ""; }
+  .stage .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .stage h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+  }
+  .stage dt {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .stage dd {
+    margin: 2px 0 0;
+  }
+  .stage .benefit {
+    margin-top: 10px;
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-style: italic;
+    color: var(--accent);
+  }
+  .advantages {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+  }
+  .advantages h2 {
+    font-size: 16px;
+    margin: 0 0 12px;
+  }
+  .advantages ol {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .advantages li + li { margin-top: 8px; }
+  @media (max-width: 900px) {
+    .timeline { flex-direction: column; }
+    .stage + .stage { margin-left: 0; margin-top: 28px; }
+    .stage::after { content: ""; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Future State Journey — Delivery Driver</h1>
+    <div class="sub">Module 2 · Competitive Analysis &amp; Journey Map — RouteLogic Velocity</div>
+  </header>
+
+  <div class="context">
+    <div>
+      <strong>Persona</strong>
+      Delivery drivers — the majority frontline users. Goal: complete assigned deliveries correctly and quickly, with minimal friction between stops.
+    </div>
+    <div>
+      <strong>Friction (current state)</strong>
+      Critical functionality (marking a delivery complete, recovering an in-progress route) is buried behind too many taps and screens, and the app is unstable — crashing mid-route and losing data.
+    </div>
+    <div>
+      <strong>Strategy</strong>
+      Reclaim operational simplicity by stripping away legacy noise and ensuring the tool is the fastest for everyday work.
+    </div>
+    <div>
+      <strong>Value proposition</strong>
+      We will streamline the app so our customers' most critical functionality is discoverable and the product is a reliable partner in their business operations.
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="stage">
+      <span class="num">1</span>
+      <h3>Shift Start</h3>
+      <dt>User Action</dt>
+      <dd>Open app; full route loads instantly from local cache.</dd>
+      <dt>Internal State</dt>
+      <dd>Confident the day's route is complete and won't vanish.</dd>
+      <dt>Pain Point Addressed</dt>
+      <dd>Crash/data-loss risk that forced screenshots and paper manifests.</dd>
+      <div class="benefit">Open app, route loads cached → No morning screenshot or paper backup.</div>
+    </div>
+    <div class="stage">
+      <span class="num">2</span>
+      <h3>En Route</h3>
+      <dt>User Action</dt>
+      <dd>Follow a route built around real closures and site access points.</dd>
+      <dt>Internal State</dt>
+      <dd>Trusts the suggested path instead of second-guessing it.</dd>
+      <dt>Pain Point Addressed</dt>
+      <dd>Routing ignoring closures and loading docks, forcing daily overrides.</dd>
+      <div class="benefit">Follow route built on real constraints → No manual override needed.</div>
+    </div>
+    <div class="stage">
+      <span class="num">3</span>
+      <h3>At Stop</h3>
+      <dt>User Action</dt>
+      <dd>Confirm delivery with a single tap from the stop screen.</dd>
+      <dt>Internal State</dt>
+      <dd>Feels fast and in control, no juggling screens one-handed in the rain.</dd>
+      <dt>Pain Point Addressed</dt>
+      <dd>3-tap/3-screen flow that pushed drivers to text dispatchers instead.</dd>
+      <div class="benefit">Tap once to confirm delivery → Status reaches dispatch instantly, no texting.</div>
+    </div>
+    <div class="stage">
+      <span class="num">4</span>
+      <h3>Mid-Route Recovery</h3>
+      <dt>User Action</dt>
+      <dd>On a crash or connectivity drop, remaining stops reload automatically.</dd>
+      <dt>Internal State</dt>
+      <dd>Reassured, no panic, no interruption to the shift.</dd>
+      <dt>Pain Point Addressed</dt>
+      <dd>Full route loss on crashes (&gt;40 stops) and failed offline mode.</dd>
+      <div class="benefit">Route auto-recovers from cache → No call to office, no lost time.</div>
+    </div>
+  </div>
+
+  <div class="advantages">
+    <h2>3 Competitive Advantages over the Manual Workaround</h2>
+    <ol>
+      <li>Every delivery status reaches dispatch in real time, closing the 20–60 minute visibility gap the texting workaround created.</li>
+      <li>Zero data loss on crash or offline, eliminating the need for paper manifests and daily route screenshots.</li>
+      <li>Routing reflects real-world constraints, ending manual overrides and rebuilding driver trust in the tool.</li>
+    </ol>
+  </div>
+</div>
+</body>
+</html>
