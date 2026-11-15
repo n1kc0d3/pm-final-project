@@ -14,25 +14,25 @@ I'm choosing RouteLogic Velocity, as my company is B2B so I think it'll be more 
 
 _The big-picture business risk. If the company does nothing for 12 months, what happens to its market position?_
 
-> If we do nothing for 12 months, the company will lose many of its customers.
+> If we do nothing for 12 months, we risk losing most of our customers to solutions that better meet their needs.
 
 ## 3. The moment of misery
 
 _The specific point where the product fails the user, forcing a manual workaround (Google, spreadsheets, group texts, a competitor)._
 
-> The user is currently forced to turn to simpler alternatives that allow them to work faster.
+> The user is currently forced to use a variety of other solutions, from manual notes to WhatsApp.
 
 ## 4. Problem hook
 
 _One urgent sentence fusing the business risk and the user pain, your pitch for why this is the most important thing to work on right now._
 
-> We must make the product's robust feature set more intuitive, efficient, and reliable or else we'll continue to lose most of our customers.
+> Our product is critical for our customers' core business operations and is currently so unintuitive and unreliable that end-users are resorting to manual workarounds, including paper.
 
 ## 5. Value proposition
 
 _Who it's for, the new value, and why it's urgent to launch now._
 
-> We will streamline the app so our customers' most critical functionality is discoverable and the product is a reliable partner in their business operations.
+> For delivery drivers, we will provide critical functionality with one or two clicks, with much greater precision, speed, and reliability, because our customers will stop doing business with us otherwise.
 
 ## 6. Cold-read self-review
 
@@ -41,8 +41,8 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 | Question | Your answer |
 |---|---|
 | Is the business risk high-stakes enough to justify a new initiative? | Yes; we're already losing customers and need to course-correct immediately to stop the bleed. |
-| Is the moment of misery systemic, or just an edge case? | Systemic. Customers are already moving toward simpler solutions that better meet their needs. Our edge is our downfall; the product is almost -too- feature-rich, which is making it too complex for use. |
-| Does the value proposition actually remove the obstacle? | It's high-level but specific in that it's targeting feature prioritization and in-product discoverability. |
+| Is the moment of misery systemic, or just an edge case? | Given drivers are our product's majority end-users, their experience is not an edge case and appears to be systemic. |
+| Does the value proposition actually remove the obstacle? | The strongest part is prioritizing our customers' end-users' most important functionality readily and ensuring greater reliability. |
 
 ## 7. Finalized hypothesis _(complete in Module 3)_
 
@@ -50,4 +50,4 @@ _Read your hook back as a skeptical stakeholder. If you don't feel the urgency, 
 
 ## Link to full artifact
 
-_[link to your Problem Hook Builder export]_
+Builder output incorporated directly into sections 2–6 above (RouteLogic Velocity scenario, Problem Hook Builder, Module 1).
