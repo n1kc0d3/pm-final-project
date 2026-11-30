@@ -24,6 +24,8 @@ Scoring basis: **Value** (1–5) against the Drivers anchor and the Log Complian
 | B8 | Fleet Analytics Manager View | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Exec persona sits outside the Drivers anchor. |
 | B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 20 Adjacent | Later | Useful for regulators, not for drivers at this step. |
 | B10 | In-App Coordinator Training | 2 | 2 | Fill-In | 70 Core | Later | Coordinator onboarding; no effect on driver drop-off. |
+| FX1 | Fix offline stop-list cache and crashes on routes over ~40 stops (new item, from research) | 4 | 3 | Major Project | 70 Core | Next | Offline mode fails to cache the stop list and Android 12/13 crashes past ~40 stops lose the remaining route; this drives the paper and screenshot workarounds. Effect on the compliance metric is indirect. Effort is an estimate, not yet sized by engineering. |
+| EX1 | Offline-first route capture with sync and conflict handling (new item, from research) | 4 | 5 | Major Project | 10 Explore | Later | Drivers complete deliveries and checks without connectivity and sync later. Unproven: the research does not show whether a repaired cache is enough or whether full offline-first is needed. |
 
 ### Now
 
@@ -39,9 +41,11 @@ Capacity this cycle: 2 engineers, 1 designer, 1 CS lead, 4 weeks, 3 pilot accoun
 - **B1, One-Click Compliance Checklist full rollout (Major Project).** Scope: extend the B1a checklist to all accounts once the pilot clears the time-to-complete target.
 - **B2, Smart Daily Report Auto-Fill (Major Project).** Scope: AI drafts the daily report from checklist data; the driver reviews and submits in one tap. Starts only after B1a data shows drivers trust the pre-filled values.
 - **B3, Shift Handoff Wizard (Major Project).** Scope: a guided handoff flow that replaces the texts and calls drivers use today. Confirm with drivers how handoffs run before scoping.
+- **FX1, Offline cache and large-route crash fix (Major Project).** Scope: make the offline mode cache the full stop list, and reload remaining stops from cache after a crash on routes over ~40 stops. Starts with an engineering sizing, since the current Effort 3 is an estimate. Request source: [ai-synthesis.md](../02-discovery/ai-synthesis.md) (driver research, critical and high findings).
 
 ### Later
 
+- **EX1, Offline-first route capture (explore bet).** Outcome: drivers complete deliveries and compliance checks without connectivity, with changes syncing later. Request source: offline and crash findings in [ai-synthesis.md](../02-discovery/ai-synthesis.md) and [competitive-and-journey.md](../02-discovery/competitive-and-journey.md) (driver research). Explore bet because the research does not show whether fixing the cache (FX1) is enough.
 - **B5, Step Progress Indicator.** Outcome: drivers see how far through a multi-step flow they are. Request source: backlog only; no request on file.
 - **B6, Driver Alert Notifications.** Outcome: drivers stop texting the dispatcher about route changes. Request source: the workaround finding in the [metrics doc](../03-analytics/hypothesis-and-metrics.md) (driver and coordinator feedback); the repo does not date or cite that feedback.
 - **B7, Contextual AI ETA Display.** Outcome: ETA shows where drivers already look, lifting the current 11% adoption. Request source: backlog adoption figure only; no user request on file.
@@ -57,7 +61,7 @@ Capacity this cycle: 2 engineers, 1 designer, 1 CS lead, 4 weeks, 3 pilot accoun
 
 ### Now lane mix (70 / 20 / 10)
 
-**Actual: 100 / 0 / 0.** Both Now items (B1a, QW1) are Core. The 20% Adjacent and 10% Explore slots are empty because nothing in the backlog qualifies: the only Value 4–5 items with an effort that fits are Core, and the backlog contains no Explore bet. Filling those slots would mean taking a low-value item (Value 2–3) into the pilot, which the team is not doing.
+**Actual: 100 / 0 / 0.** Both Now items (B1a, QW1) are Core. The 20% Adjacent and 10% Explore slots are empty because nothing qualifies for Now: the only Value 4–5 items with an effort that fits are Core, and the one explore bet (EX1, Value 4) has Effort 5, so it cannot take the second slot. Filling those slots would mean taking a low-value item (Value 2–3) into the pilot, which the team is not doing.
 
 ## PRD snippets
 
