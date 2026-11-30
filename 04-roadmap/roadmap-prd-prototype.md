@@ -109,6 +109,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 5. *(Should have.)* Exception path: a flagged check opens the existing exception flow in one tap, and the step can complete with flags present. Pilot prerequisite: the existing exception flow is verified end to end on the new screen before the pilot starts. No new exception UI is built.
 6. Instrumentation: start, each confirm, flag, completion, and abandon events fire for 100% of sessions from week 1 of the pilot.
 7. Guardrail: zero changes to the Route Optimizer module in this release (checked in code review).
+8. *(Should have.)* Completed-step sync: when the step completes, its results reach the server through the existing completion path. Partial checks stay on the device until then. Pilot prerequisite: engineering confirms the existing completion path syncs before the pilot starts; if it doesn't, this becomes its own scoped build.
 
 **Smart behaviours (If / Then)**
 
@@ -126,7 +127,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 - No external APIs. Pre-fill uses only data already in the route record.
 - No login or authentication changes.
 - Prototype state uses `useState` only. No persistence library, no backend.
-- No changes to Route Optimizer, and no sync of autosaved checks to the server in this release.
+- No changes to Route Optimizer. Partial, autosaved checks are not synced to the server; completed steps sync through the existing completion path (FR 8, Should have).
 
 ### 3. The logistics
 
@@ -137,7 +138,6 @@ We are measuring success by whether drivers finish the step in-product rather th
 - Offline capture and cache fixes (FX1, EX1)
 - Crash fixes outside the compliance step (FX1)
 - Step entry shortcut from the route card (QW1, a separate item)
-- Server sync of autosaved checks
 - A new failed-check note UI
 - Coordinator-side views and PDF audit export (B9 and coordinator items)
 
@@ -149,7 +149,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 - **Safety / hallucination guard:** a pre-filled value is never shown as confirmed until the driver taps it. The app never infers a value that isn't in the route record.
 
 **Decision log**
-1. **Local-only autosave, no server sync.** Keeps the build within the four-week window and the two-engineer team. Sync touches the offline and crash work (FX1, EX1), which is out of this release.
+1. **Local-only autosave for partial checks; completed steps sync through the existing path.** Keeps the build within the four-week window and the two-engineer team. Syncing partial progress touches the offline and crash work (FX1, EX1), which is out of this release.
 2. **Pre-fill only from route data, no inference.** Prevents a hallucinated compliance value reaching a driver's record and keeps B1a separate from B2's AI scope.
 
 **Evals (targets)**
