@@ -137,11 +137,11 @@ const ITEMS = [
     metric: "Time to complete and drop-off at Log Compliance Checks (M3)",
     ships: "One screen that pre-fills the compliance checks from the driver's route data, one tap per confirmed item, autosave on every check. Scoped to Log Compliance Checks only.",
     done: "Live in all 3 pilot accounts by end of week 3, with time-to-complete and step drop-off instrumented. Week 1 pulls the driver baseline first." },
-  { id: "B5", feature: "Step Progress Indicator", value: 4, effort: 1, quadrant: "Quick Win", bucket: "70 Core", lane: "Now",
-    rationale: "Cheap test of the drop-off lever at the compliance step; Value 4 is an assumption until the pilot reads out.",
-    metric: "Drop-off at Log Compliance Checks (M3)",
-    ships: "A \"Step X of Y\" indicator on the Log Compliance Checks flow.",
-    done: "Live in all 3 pilot accounts by end of week 2, tagged separately in analytics so its effect can be told apart from B1a." },
+  { id: "QW1", feature: "Compliance step shortcut from the in-progress route card (new item, not in backlog)", value: 4, effort: 2, quadrant: "Quick Win", bucket: "70 Core", lane: "Now",
+    rationale: "Cuts the taps needed to reach the compliance step, the \"buried behind too many taps\" moment of misery. Effort is an estimate, not yet confirmed by engineering.",
+    metric: "Time to complete and drop-off at Log Compliance Checks (M3)",
+    ships: "From the in-progress route card, a direct \"Log compliance checks\" action, so a driver reaches the step in one tap. Entry point only; checklist content unchanged.",
+    done: "Live in all 3 pilot accounts by end of week 2, tagged separately in analytics so its effect can be told apart from B1a. Assumption: current tap count not yet measured; confirm in week 1." },
   { id: "B1", feature: "One-Click Compliance Checklist, full rollout", value: 5, effort: 4, quadrant: "Major Project", bucket: "70 Core", lane: "Next",
     rationale: "Same outcome as B1a, extended to all accounts once the pilot shows the time saving.",
     metric: "Time to complete at Log Compliance Checks (M3)",
@@ -150,6 +150,20 @@ const ITEMS = [
     rationale: "Lifts File Daily Report usage (north star 18% → 35%) by drafting from checklist data; depends on B1.",
     metric: "File Daily Report usage (north star)",
     scope: "AI drafts the daily report from checklist data; the driver reviews and submits in one tap. Starts only after B1a data shows drivers trust the pre-filled values." },
+  { id: "B3", feature: "Shift Handoff Wizard", value: 4, effort: 3, quadrant: "Major Project", bucket: "70 Core", lane: "Next",
+    rationale: "Saves ~6.8 min/day, about a fifth of the ~31 min/day of wasted time; scope depends on confirming how drivers run handoffs today.",
+    metric: "Time spent on handoff (not yet in the M3 metric set)",
+    scope: "A guided handoff flow that replaces the texts and calls drivers use today. Confirm with drivers how handoffs run before scoping." },
+  { id: "B5", feature: "Step Progress Indicator", value: 2, effort: 1, quadrant: "Fill-In", bucket: "70 Core", lane: "Later",
+    rationale: "Shows progress but removes no taps, and nothing in the repo shows it moves drop-off.",
+    metric: "Drop-off at Log Compliance Checks (M3)",
+    outcome: "Drivers see how far through a multi-step flow they are.",
+    source: "Backlog only; no request on file." },
+  { id: "B6", feature: "Driver Alert Notifications", value: 3, effort: 2, quadrant: "Fill-In", bucket: "20 Adjacent", lane: "Later",
+    rationale: "Could replace the texts drivers send the dispatcher about route changes. Effort 2 assumes existing push infrastructure, which is unverified.",
+    metric: "Not in the current M3 metric set",
+    outcome: "Drivers stop texting the dispatcher about route changes.",
+    source: "Workaround finding in the metrics doc (driver and coordinator feedback); the repo does not date or cite that feedback." },
   { id: "B7", feature: "Contextual AI ETA Display", value: 2, effort: 2, quadrant: "Fill-In", bucket: "70 Core", lane: "Later",
     rationale: "Little link to the anchors; 11% adoption points to a discoverability gap, not a missing feature.",
     metric: "Not in the current M3 metric set",
@@ -168,10 +182,8 @@ const ITEMS = [
 ];
 
 const CUT = [
-  { id: "B3", feature: "Shift Handoff Wizard", reason: "Effort 3 build that saves ~6.8 min/day at the handoff step; the primary metric tracks compliance. Revisit once B1a data is in." },
   { id: "B4", feature: "Mobile-First Coordinator Dashboard", reason: "Coordinators are the guardrail, not the target persona; effort 5 does not fit a 4-week pilot." },
-  { id: "B6", feature: "Driver Alert Notifications", reason: "Does not touch compliance; a new push channel is too much load for 2 engineers this cycle." },
-  { id: "B8", feature: "Fleet Analytics Manager View", reason: "Exec persona is outside the Drivers anchor." }
+  { id: "B8", feature: "Fleet Analytics Manager View", reason: "Exec persona is outside the Drivers anchor; effort 4 is not justified by the anchors." }
 ];
 
 const BUCKET_CLASS = { "70 Core": "b-core", "20 Adjacent": "b-adj", "10 Explore": "b-exp" };
