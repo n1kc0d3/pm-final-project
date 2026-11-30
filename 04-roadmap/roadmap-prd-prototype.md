@@ -91,7 +91,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 2. **As a** driver, **I want** each check saved as I confirm it, **so that** a crash mid-route doesn't cost me the step.
    - Acceptance: a force-quit at any point keeps every check confirmed before it.
    - Acceptance: on reopen, the step resumes with confirmed checks still marked.
-3. **As a** driver, **I want** to flag a check that's wrong and keep going, **so that** an exception doesn't block the step.
+3. **As a** driver, **I want** to flag a check that's wrong and keep going, **so that** an exception doesn't block the step. *(Should have. Uses the existing exception flow; no new UI.)*
    - Acceptance: flagging a check opens the existing exception path in one tap.
    - Acceptance: the step completes once every check is confirmed or flagged.
 
@@ -106,7 +106,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 2. Taps: a clean step takes at most (number of checks) + 1 taps.
 3. Autosave: each confirm is written to device storage before the next render. No server call is needed to save.
 4. Crash resilience: in forced-kill tests at each step point, 100% of confirmed checks survive on reopen.
-5. Exception path: a flagged check opens the existing exception flow in one tap, and the step can complete with flags present.
+5. *(Should have.)* Exception path: a flagged check opens the existing exception flow in one tap, and the step can complete with flags present. Pilot prerequisite: the existing exception flow is verified end to end on the new screen before the pilot starts. No new exception UI is built.
 6. Instrumentation: start, each confirm, flag, completion, and abandon events fire for 100% of sessions from week 1 of the pilot.
 7. Guardrail: zero changes to the Route Optimizer module in this release (checked in code review).
 
@@ -145,7 +145,7 @@ We are measuring success by whether drivers finish the step in-product rather th
 - **Missing route data for a check:** the check shows blank and requires manual entry. Never filled with a default or guessed value.
 - **Crash mid-confirm:** a check is saved only after the tap completes; a partial write must not mark it confirmed.
 - **Route data missing for the whole step:** the step opens blank; the flow must still complete.
-- **Flagged check:** the step can complete with flags, which route through the existing exception path, so no compliance data is silently dropped.
+- **Flagged check:** the step can complete with flags, which route through the existing exception path (Should have; the path itself is unchanged), so no compliance data is silently dropped. If the existing path fails end to end on the new screen, the pilot waits for a fix; the path is not rebuilt.
 - **Safety / hallucination guard:** a pre-filled value is never shown as confirmed until the driver taps it. The app never infers a value that isn't in the route record.
 
 **Decision log**
