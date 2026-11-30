@@ -146,6 +146,7 @@ function renderCore() {
   list.textContent = "";
   CHECKS.forEach(c => {
     const s = STATE.checks[c.id];
+    let confirmBtnRef = null;
     const row = el("div", "row");
     const info = el("div", "info");
     info.appendChild(el("div", "label", c.label));
@@ -156,14 +157,23 @@ function renderCore() {
       input.value = s.value || "";
       input.placeholder = "Enter value";
       input.setAttribute("aria-label", "Value for " + c.label);
-      input.addEventListener("change", () => {
+      // Update in place (no re-render) so focus and the Confirm click aren't lost.
+      const tag = el("span", s.value ? "tag route" : "tag blank",
+        s.value ? "Entered by driver" : "Blank: needs entry");
+      input.addEventListener("input", () => {
         s.value = input.value.trim();
-        if (s.value) STATE.savedNote = "Saved to device: " + c.label;
-        renderCore();
+        tag.className = "tag " + (s.value ? "route" : "blank");
+        tag.textContent = s.value ? "Entered by driver" : "Blank: needs entry";
+        if (confirmBtnRef) confirmBtnRef.disabled = !s.confirmed && !s.value;
+      });
+      input.addEventListener("change", () => {
+        if (s.value) {
+          STATE.savedNote = "Saved to device: " + c.label;
+          document.getElementById("core-saved").textContent = STATE.savedNote;
+        }
       });
       info.appendChild(input);
-      info.appendChild(el("span", s.value ? "tag route" : "tag blank",
-        s.value ? "Entered by driver" : "Blank: needs entry"));
+      info.appendChild(tag);
     } else {
       info.appendChild(el("div", "value", s.value));
       info.appendChild(el("span", "tag route", "From route data"));
@@ -177,6 +187,7 @@ function renderCore() {
     confirmBtn.setAttribute("aria-label", (s.confirmed ? "Unconfirm " : "Confirm ") + c.label);
     // Hard gate: a blank check cannot be confirmed until a value is entered (never guessed).
     confirmBtn.disabled = !s.confirmed && s.blank && !s.value;
+    confirmBtnRef = confirmBtn;
     confirmBtn.addEventListener("click", () => {
       s.confirmed = !s.confirmed;
       if (s.confirmed) s.flagged = false;
