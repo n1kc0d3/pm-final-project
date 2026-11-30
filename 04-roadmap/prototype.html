@@ -43,6 +43,9 @@
   .tag.flag { background: var(--warn-bg); color: var(--warn-fg); }
   .confirm { min-width: 96px; }
   .confirm.done { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-fg); }
+  input.entry { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; min-height: 44px; width: 100%; margin-top: 6px; }
+  input.entry:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .confirm:disabled { opacity: 1; background: var(--blank-bg); color: var(--blank-fg); border-color: var(--border); cursor: not-allowed; }
   .flag-btn { min-width: 72px; }
   .saved { font-size: 13px; color: var(--muted); margin-top: 8px; }
   .count { font-weight: 600; }
@@ -124,7 +127,7 @@ function resetState() {
   STATE.startedAt = null;
   STATE.doneAt = null;
   STATE.savedNote = "";
-  CHECKS.forEach(c => { STATE.checks[c.id] = { confirmed: false, flagged: false, value: c.route, blank: c.route === null }; });
+  CHECKS.forEach(c => { STATE.checks[c.id] = { confirmed: false, flagged: false, value: c.route || "", blank: c.route === null }; });
 }
 
 function allResolved() {
@@ -147,8 +150,20 @@ function renderCore() {
     const info = el("div", "info");
     info.appendChild(el("div", "label", c.label));
     if (s.blank) {
-      info.appendChild(el("div", "value", "No route data. Enter the value manually."));
-      info.appendChild(el("span", "tag blank", "Blank: needs entry"));
+      info.appendChild(el("div", "value", "No route data. Enter the value manually to confirm, or flag it."));
+      const input = el("input", "entry");
+      input.type = "text";
+      input.value = s.value || "";
+      input.placeholder = "Enter value";
+      input.setAttribute("aria-label", "Value for " + c.label);
+      input.addEventListener("change", () => {
+        s.value = input.value.trim();
+        if (s.value) STATE.savedNote = "Saved to device: " + c.label;
+        renderCore();
+      });
+      info.appendChild(input);
+      info.appendChild(el("span", s.value ? "tag route" : "tag blank",
+        s.value ? "Entered by driver" : "Blank: needs entry"));
     } else {
       info.appendChild(el("div", "value", s.value));
       info.appendChild(el("span", "tag route", "From route data"));
@@ -160,6 +175,8 @@ function renderCore() {
     confirmBtn.type = "button";
     confirmBtn.setAttribute("aria-pressed", String(s.confirmed));
     confirmBtn.setAttribute("aria-label", (s.confirmed ? "Unconfirm " : "Confirm ") + c.label);
+    // Hard gate: a blank check cannot be confirmed until a value is entered (never guessed).
+    confirmBtn.disabled = !s.confirmed && s.blank && !s.value;
     confirmBtn.addEventListener("click", () => {
       s.confirmed = !s.confirmed;
       if (s.confirmed) s.flagged = false;
