@@ -4,11 +4,58 @@
 > Do the lab in the **Module 4 · Exercise 1 Guide** (linked from the Module 4 deck), then click **⬇ Download .md** — it saves as this exact file. Commit it here.
 > It becomes the **Roadmap, PRD & Prototype** slide of your Module 6 final deck. (Your Module 4 · Exercise 2 PRD sprint lands in `prd-and-prototype.md`.)
 
-## High-level product roadmap
+## Roadmap
 
-_Future direction, key milestones, and phased execution over time._
+Scoring basis: **Value** (1–5) against the Drivers anchor and the Log Compliance Checks metric (M3). **Effort** (1–5) against 2 engineers, 1 designer, 1 CS lead over a 4-week pilot on 3 accounts. B1 is split into B1a (v1, Now) and B1 (full rollout, Next). Source of truth for the metric: [hypothesis-and-metrics.md](../03-analytics/hypothesis-and-metrics.md).
 
-_____
+### Scoring
+
+| ID | Feature | Value (1 to 5) | Effort (1 to 5) | Quadrant | Bucket | Lane | Rationale |
+|---|---|---|---|---|---|---|---|
+| B1a | One-Click Compliance Checklist, v1 (split from B1) | 5 | 3 | Major Project | 70 Core | Now | Attacks the 14.6-min Log Compliance Checks step directly; v1 is one screen with pre-filled items and autosave. |
+| B1 | One-Click Compliance Checklist, full rollout | 5 | 4 | Major Project | 70 Core | Next | Same outcome as B1a, extended to all accounts once the pilot shows the time saving. |
+| B5 | Step Progress Indicator | 4 | 1 | Quick Win | 70 Core | Now | Cheap test of the drop-off lever at the compliance step; Value 4 is an assumption until the pilot reads out. |
+| B2 | Smart Daily Report Auto-Fill | 4 | 4 | Major Project | 70 Core | Next | Lifts File Daily Report usage (north star 18% → 35%) by drafting from checklist data, so it depends on B1. |
+| B3 | Shift Handoff Wizard | 3 | 3 | Time Sinker | 70 Core | Cut | Saves ~6.8 min/day, but at the handoff step, not the compliance step the primary metric tracks. |
+| B4 | Mobile-First Coordinator Dashboard | 3 | 5 | Time Sinker | 70 Core | Cut | Coordinators are the guardrail persona here, not the target; effort 5 does not fit a 4-week pilot. |
+| B6 | Driver Alert Notifications | 2 | 3 | Time Sinker | 20 Adjacent | Cut | Route-change push alerts do not touch compliance and add a new channel for 2 engineers. |
+| B7 | Contextual AI ETA Display | 2 | 2 | Fill-In | 70 Core | Later | Little link to the anchors; 11% adoption points to a discoverability gap, not a missing feature. |
+| B8 | Fleet Analytics Manager View | 2 | 4 | Time Sinker | 20 Adjacent | Cut | Exec persona sits outside the Drivers anchor. |
+| B9 | Compliance Audit Trail Export | 3 | 2 | Fill-In | 20 Adjacent | Later | Useful for regulators, not for drivers at this step. |
+| B10 | In-App Coordinator Training | 2 | 2 | Fill-In | 70 Core | Later | Coordinator onboarding; no effect on driver drop-off. |
+
+### Now
+
+Capacity this cycle: 2 engineers, 1 designer, 1 CS lead, 4 weeks, 3 pilot accounts. One major project (first shippable version) plus one quick win.
+
+- **B1a, One-Click Compliance Checklist v1 (Major Project).** Ships: one screen that pre-fills the compliance checks from the driver's route data, one tap per confirmed item, and autosave on every check so a crash does not lose the step. Scoped to Log Compliance Checks only. Done when: live in all 3 pilot accounts by end of week 3, with time-to-complete and step drop-off instrumented. Week 1 starts by pulling the driver baseline, as the decision rule in the metrics doc requires.
+  - Autosave is added to scope because the moment of misery includes lost data; the backlog has no stability item of its own.
+- **B5, Step Progress Indicator (Quick Win).** Ships: a "Step X of Y" indicator on the Log Compliance Checks flow. Done when: live in all 3 pilot accounts by end of week 2, tagged separately in analytics so its effect can be told apart from B1a.
+- **Guardrail:** neither item changes Route Optimizer. Check its usage weekly against the 71% baseline; any drop goes to review before the go / no-go call.
+
+### Next
+
+- **B1, One-Click Compliance Checklist full rollout (Major Project).** Scope: extend the B1a checklist to all accounts once the pilot clears the time-to-complete target.
+- **B2, Smart Daily Report Auto-Fill (Major Project).** Scope: AI drafts the daily report from checklist data; the driver reviews and submits in one tap. Starts only after B1a data shows drivers trust the pre-filled values.
+
+### Later
+
+- **B7, Contextual AI ETA Display.** Outcome: ETA shows where drivers already look, lifting the current 11% adoption. Request source: backlog adoption figure only; no user request on file.
+- **B9, Compliance Audit Trail Export.** Outcome: compliance officers pull records as PDF in one click. Request source: backlog only; no customer request on file.
+- **B10, In-App Coordinator Training.** Outcome: new coordinators dispatch without support calls. Request source: backlog only; no customer request on file.
+
+### Cut List
+
+| ID | Feature | Reason |
+|---|---|---|
+| B3 | Shift Handoff Wizard | Effort 3 build that saves ~6.8 min/day at the handoff step; the primary metric tracks compliance. Revisit once B1a data is in. |
+| B4 | Mobile-First Coordinator Dashboard | Coordinators are the guardrail, not the target persona; effort 5 does not fit a 4-week pilot. |
+| B6 | Driver Alert Notifications | Does not touch compliance; a new push channel is too much load for 2 engineers this cycle. |
+| B8 | Fleet Analytics Manager View | Exec persona is outside the Drivers anchor. |
+
+### Now lane mix (70 / 20 / 10)
+
+**Actual: 100 / 0 / 0.** Both Now items (B1a, B5) are Core. The 20% Adjacent and 10% Explore slots are empty because nothing in the backlog qualifies: the only Value 4–5 items with an effort that fits are Core, and the backlog contains no Explore bet. Filling those slots would mean taking a low-value item (Value 2–3) into the pilot, which the team is not doing.
 
 ## PRD snippets
 
