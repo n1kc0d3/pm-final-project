@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1a · One-Click Compliance Checklist v1 (prototype)</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --surface: #ffffff; --text: #1b1f24; --muted: #4b5563;
+    --border: #cfd5de; --accent: #1e40af; --accent-fg: #ffffff;
+    --ok-bg: #d1fae5; --ok-fg: #065f46; --warn-bg: #fde68a; --warn-fg: #78350f;
+    --blank-bg: #eef2f7; --blank-fg: #374151;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1115; --surface: #181b22; --text: #e6e8ec; --muted: #b4bcc8;
+    --border: #353c4a; --accent: #9cc2ff; --accent-fg: #0f1115;
+    --ok-bg: #123a2f; --ok-fg: #a7f3d0; --warn-bg: #4a3a10; --warn-fg: #fde68a;
+    --blank-bg: #262c38; --blank-fg: #d1d5db;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .top small { color: var(--muted); display: block; }
+  .toggle { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  main { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+  h1 { font-size: 20px; margin: 4px 0 8px; }
+  h2 { font-size: 17px; margin: 0 0 8px; }
+  .muted { color: var(--muted); font-size: 14px; }
+  button { font: inherit; border-radius: 10px; border: 1px solid var(--border); padding: 12px 14px; cursor: pointer; min-height: 44px; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); width: 100%; font-weight: 600; }
+  .primary:disabled { opacity: 1; background: var(--blank-bg); color: var(--blank-fg); border-color: var(--border); cursor: not-allowed; }
+  .secondary { background: var(--surface); color: var(--text); width: 100%; margin-top: 8px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .row:last-child { border-bottom: 0; }
+  .row .info { flex: 1; min-width: 0; }
+  .label { font-weight: 600; }
+  .value { font-size: 14px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; margin-top: 4px; }
+  .tag.route { background: var(--ok-bg); color: var(--ok-fg); }
+  .tag.blank { background: var(--blank-bg); color: var(--blank-fg); }
+  .tag.flag { background: var(--warn-bg); color: var(--warn-fg); }
+  .confirm { min-width: 96px; }
+  .confirm.done { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-fg); }
+  .flag-btn { min-width: 72px; }
+  .saved { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .count { font-weight: 600; }
+  .hidden { display: none; }
+  .demo { font-size: 13px; color: var(--muted); border-top: 1px dashed var(--border); margin-top: 16px; padding-top: 12px; }
+  .demo button { font-size: 14px; min-height: 36px; padding: 8px 12px; width: auto; margin-right: 6px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <strong>Compliance checks</strong>
+    <small>Prototype · B1a · Log Compliance Checks</small>
+  </div>
+  <button class="toggle" id="theme" type="button" aria-pressed="false">Dark mode</button>
+</header>
+
+<main>
+  <!-- Screen 1: entry point -->
+  <section id="screen-entry" aria-labelledby="h-entry">
+    <div class="card">
+      <h1 id="h-entry">Route 14 · 22 stops</h1>
+      <p class="muted">Log compliance checks for this route. Checks are pre-filled from your route data.</p>
+      <p class="count" id="entry-summary"></p>
+    </div>
+    <div class="card">
+      <button class="primary" id="btn-start" type="button">Start compliance checks</button>
+    </div>
+  </section>
+
+  <!-- Screen 2: feature core -->
+  <section id="screen-core" class="hidden" aria-labelledby="h-core">
+    <div class="card">
+      <h1 id="h-core">Log compliance checks</h1>
+      <p class="count" id="core-count" aria-live="polite"></p>
+      <p class="saved" id="core-saved" aria-live="polite"></p>
+    </div>
+    <div class="card" id="check-list"></div>
+    <div class="card">
+      <button class="primary" id="btn-complete" type="button" disabled>Complete step</button>
+      <button class="secondary" id="btn-back-entry" type="button">Back</button>
+    </div>
+    <div class="demo">
+      Prototype controls:
+      <button type="button" id="btn-crash">Simulate crash and reopen</button>
+      <button type="button" id="btn-reset">Reset checks</button>
+    </div>
+  </section>
+
+  <!-- Screen 3: success / confirmation -->
+  <section id="screen-done" class="hidden" aria-labelledby="h-done">
+    <div class="card">
+      <h1 id="h-done">Compliance complete</h1>
+      <p id="done-detail"></p>
+      <p class="muted" id="done-flags"></p>
+    </div>
+    <div class="card">
+      <button class="primary" id="btn-back-route" type="button">Back to route</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// Prototype state: plain in-memory object, equivalent to useState-style state.
+// No persistence, no network, no external libraries (per the PRD constraints).
+const CHECKS = [
+  { id: "vehicle", label: "Vehicle inspection", route: "Passed 05:40" },
+  { id: "hours", label: "Hours of service", route: "6h 10m remaining" },
+  { id: "load", label: "Load secured", route: "Yes" },
+  { id: "temp", label: "Temperature log", route: null },
+  { id: "pod", label: "Proof of delivery sheet", route: "Attached" },
+  { id: "signoff", label: "Route sign-off", route: "Pending" }
+];
+const STATE = { screen: "entry", checks: {}, startedAt: null, doneAt: null, savedNote: "" };
+
+function resetState() {
+  STATE.screen = "entry";
+  STATE.checks = {};
+  STATE.startedAt = null;
+  STATE.doneAt = null;
+  STATE.savedNote = "";
+  CHECKS.forEach(c => { STATE.checks[c.id] = { confirmed: false, flagged: false, value: c.route, blank: c.route === null }; });
+}
+
+function allResolved() {
+  return CHECKS.every(c => STATE.checks[c.id].confirmed || STATE.checks[c.id].flagged);
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function renderCore() {
+  const list = document.getElementById("check-list");
+  list.textContent = "";
+  CHECKS.forEach(c => {
+    const s = STATE.checks[c.id];
+    const row = el("div", "row");
+    const info = el("div", "info");
+    info.appendChild(el("div", "label", c.label));
+    if (s.blank) {
+      info.appendChild(el("div", "value", "No route data. Enter the value manually."));
+      info.appendChild(el("span", "tag blank", "Blank: needs entry"));
+    } else {
+      info.appendChild(el("div", "value", s.value));
+      info.appendChild(el("span", "tag route", "From route data"));
+    }
+    if (s.flagged) info.appendChild(el("span", "tag flag", "Flagged: exception path"));
+    row.appendChild(info);
+
+    const confirmBtn = el("button", "confirm" + (s.confirmed ? " done" : ""), s.confirmed ? "Confirmed" : "Confirm");
+    confirmBtn.type = "button";
+    confirmBtn.setAttribute("aria-pressed", String(s.confirmed));
+    confirmBtn.setAttribute("aria-label", (s.confirmed ? "Unconfirm " : "Confirm ") + c.label);
+    confirmBtn.addEventListener("click", () => {
+      s.confirmed = !s.confirmed;
+      if (s.confirmed) s.flagged = false;
+      STATE.savedNote = "Saved to device: " + c.label;
+      renderCore();
+    });
+    row.appendChild(confirmBtn);
+
+    const flagBtn = el("button", "flag-btn", s.flagged ? "Unflag" : "Flag");
+    flagBtn.type = "button";
+    flagBtn.setAttribute("aria-label", (s.flagged ? "Unflag " : "Flag ") + c.label);
+    flagBtn.addEventListener("click", () => {
+      s.flagged = !s.flagged;
+      if (s.flagged) s.confirmed = false;
+      STATE.savedNote = "Saved to device: " + c.label;
+      renderCore();
+    });
+    row.appendChild(flagBtn);
+    list.appendChild(row);
+  });
+
+  const total = CHECKS.length;
+  const confirmed = CHECKS.filter(c => STATE.checks[c.id].confirmed).length;
+  document.getElementById("core-count").textContent = confirmed + " of " + total + " confirmed";
+  document.getElementById("core-saved").textContent = STATE.savedNote;
+  const complete = document.getElementById("btn-complete");
+  complete.disabled = !allResolved();
+}
+
+function show(screen) {
+  STATE.screen = screen;
+  ["entry", "core", "done"].forEach(s => {
+    document.getElementById("screen-" + s).classList.toggle("hidden", s !== screen);
+  });
+  if (screen === "core") renderCore();
+}
+
+function renderEntry() {
+  const pre = CHECKS.filter(c => STATE.checks[c.id].blank === false).length;
+  document.getElementById("entry-summary").textContent =
+    pre + " of " + CHECKS.length + " checks pre-filled from route data";
+}
+
+document.getElementById("btn-start").addEventListener("click", () => {
+  STATE.startedAt = Date.now();
+  show("core");
+});
+document.getElementById("btn-back-entry").addEventListener("click", () => show("entry"));
+document.getElementById("btn-complete").addEventListener("click", () => {
+  STATE.doneAt = Date.now();
+  const mins = ((STATE.doneAt - (STATE.startedAt || STATE.doneAt)) / 60000).toFixed(1);
+  document.getElementById("done-detail").textContent =
+    "Completed in " + mins + " min (prototype timer; the 7.3-min target is for the real step).";
+  const flagged = CHECKS.filter(c => STATE.checks[c.id].flagged).map(c => c.label);
+  document.getElementById("done-flags").textContent = flagged.length
+    ? "Flagged for the exception path: " + flagged.join(", ") + "."
+    : "No exceptions flagged.";
+  show("done");
+});
+document.getElementById("btn-back-route").addEventListener("click", () => {
+  resetState();
+  renderEntry();
+  show("entry");
+});
+document.getElementById("btn-crash").addEventListener("click", () => {
+  // Simulates a crash: the view is rebuilt from saved state; confirmed checks must still be there.
+  STATE.savedNote = "Reopened after crash. Confirmed checks kept.";
+  show("core");
+});
+document.getElementById("btn-reset").addEventListener("click", () => {
+  resetState();
+  renderEntry();
+  show("entry");
+});
+
+const themeBtn = document.getElementById("theme");
+function applyTheme(mode) {
+  document.documentElement.setAttribute("data-theme", mode);
+  themeBtn.textContent = mode === "dark" ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", String(mode === "dark"));
+}
+themeBtn.addEventListener("click", () => {
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+});
+applyTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+resetState();
+renderEntry();
+</script>
+</body>
+</html>

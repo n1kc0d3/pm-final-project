@@ -67,10 +67,98 @@ Capacity this cycle: 2 engineers, 1 designer, 1 CS lead, 4 weeks, 3 pilot accoun
 
 _The key elements of your simplified PRD._
 
-_____
+**Title:** One-Click Compliance Checklist, v1 (B1a) · **Author:** Me · **Status:** Draft · **Target:** High-Fidelity Prototype
+
+### 1. The big picture
+
+**Vision:** Drivers finish the Log Compliance Checks step in one screen, with the checks pre-filled from their route, and nothing is lost if the app crashes.
+
+**Press release.** Drivers have been completing compliance checks through a flow that takes 14.6 minutes on average (coordinator data; the driver baseline is being measured in pilot weeks 1–2) and is buried behind too many taps and screens. When the app crashes mid-route, drivers lose the step and fall back to texting the dispatcher, keeping paper manifests, and calling the office. Starting with three pilot accounts, the Log Compliance Checks step opens with every check pre-filled from the driver's route data. Drivers confirm each check with one tap and complete the step with one more. Each confirmed check is saved on the device as it's tapped, so a crash does not erase the step.
+
+We are measuring success by whether drivers finish the step in-product rather than dropping out of it. The step should take half the current time, and drop-off at this step should fall to the 65% target. Route Optimizer must not lose usage in the process: it sits at 71% overall (drivers 72%, coordinators 85%) and must not decline.
+
+**Success metrics**
+- **Primary:** time to complete Log Compliance Checks down 50% from the 14.6-min baseline (about 7.3 min), and drop-off at the step down to 65%. Driver baseline replaces the coordinator figure after pilot weeks 1–2.
+- **Guardrail:** Route Optimizer usage stays at or above 71% overall, with no decline for drivers (72%).
+
+### 2. The details
+
+**User stories**
+
+1. **As a** driver, **I want** the compliance checks already filled in from my route, **so that** I confirm them in taps instead of re-entering them.
+   - Acceptance: on entering the step, every check that has route data is shown pre-filled, with no extra navigation.
+   - Acceptance: a clean step (no exceptions) takes one tap per check plus one tap to complete.
+2. **As a** driver, **I want** each check saved as I confirm it, **so that** a crash mid-route doesn't cost me the step.
+   - Acceptance: a force-quit at any point keeps every check confirmed before it.
+   - Acceptance: on reopen, the step resumes with confirmed checks still marked.
+3. **As a** driver, **I want** to flag a check that's wrong and keep going, **so that** an exception doesn't block the step.
+   - Acceptance: flagging a check opens the existing exception path in one tap.
+   - Acceptance: the step completes once every check is confirmed or flagged.
+
+**Screens to build (exactly three)**
+
+1. **Entry point (Log Compliance Checks, from the route).** Step header with the route and stop count; a list of checks with pre-filled values and a source label ("from route data"); a visible "Confirm" tap target on each check; a "Flag" action on each check.
+2. **Feature core (checklist).** Each check as a row with its value, a confirm toggle, and a flag control; a running "X of Y confirmed" count; a "Complete step" button, enabled when every check is confirmed or flagged; a save indicator showing each check is saved.
+3. **Success / confirmation.** "Compliance complete" state with the completed time and stop count; a "Back to route" button; a notice if any check was flagged, pointing to the existing exception path.
+
+**Functional requirements (measurable)**
+1. Pre-fill: 100% of checks with a value in the route record appear pre-filled on first render of the step.
+2. Taps: a clean step takes at most (number of checks) + 1 taps.
+3. Autosave: each confirm is written to device storage before the next render. No server call is needed to save.
+4. Crash resilience: in forced-kill tests at each step point, 100% of confirmed checks survive on reopen.
+5. Exception path: a flagged check opens the existing exception flow in one tap, and the step can complete with flags present.
+6. Instrumentation: start, each confirm, flag, completion, and abandon events fire for 100% of sessions from week 1 of the pilot.
+7. Guardrail: zero changes to the Route Optimizer module in this release (checked in code review).
+
+**Smart behaviours (If / Then)**
+
+| Situation | Outcome |
+|---|---|
+| Check has a value in route data | Shown pre-filled, labelled "from route data", unconfirmed until tapped |
+| Check has no value in route data | Shown blank with a required entry; never guessed or inferred |
+| Driver confirms a check | Saved to device immediately; count updates |
+| App is force-quit mid-step | On reopen, confirmed checks remain confirmed; unconfirmed checks stay unconfirmed |
+| Driver flags a check | Existing exception path opens in one tap; the check counts toward completion |
+| All checks confirmed or flagged | "Complete step" enables; one tap completes it |
+| Route data is missing for the whole step | Step opens with every check blank. No error loop; the driver enters values manually |
+
+**Technical constraints (what not to build)**
+- No external APIs. Pre-fill uses only data already in the route record.
+- No login or authentication changes.
+- Prototype state uses `useState` only. No persistence library, no backend.
+- No changes to Route Optimizer, and no sync of autosaved checks to the server in this release.
+
+### 3. The logistics
+
+**Features out (from Won't Have)**
+- AI prefill beyond route data (B2 territory)
+- Daily report auto-fill (B2)
+- Shift handoff changes (B3)
+- Offline capture and cache fixes (FX1, EX1)
+- Crash fixes outside the compliance step (FX1)
+- Step entry shortcut from the route card (QW1, a separate item)
+- Server sync of autosaved checks
+- A new failed-check note UI
+- Coordinator-side views and PDF audit export (B9 and coordinator items)
+
+**Edge cases**
+- **Missing route data for a check:** the check shows blank and requires manual entry. Never filled with a default or guessed value.
+- **Crash mid-confirm:** a check is saved only after the tap completes; a partial write must not mark it confirmed.
+- **Route data missing for the whole step:** the step opens blank; the flow must still complete.
+- **Flagged check:** the step can complete with flags, which route through the existing exception path, so no compliance data is silently dropped.
+- **Safety / hallucination guard:** a pre-filled value is never shown as confirmed until the driver taps it. The app never infers a value that isn't in the route record.
+
+**Decision log**
+1. **Local-only autosave, no server sync.** Keeps the build within the four-week window and the two-engineer team. Sync touches the offline and crash work (FX1, EX1), which is out of this release.
+2. **Pre-fill only from route data, no inference.** Prevents a hallucinated compliance value reaching a driver's record and keeps B1a separate from B2's AI scope.
+
+**Evals (targets)**
+1. **Pre-fill accuracy:** at least 95% of pre-filled values, once confirmed, match the route-record value without edit. (Proposed target; to validate in the pilot.)
+2. **Time on task:** clean-step time at or below 7.3 min, half the 14.6-min coordinator baseline; replace with the driver baseline from pilot weeks 1–2 when available.
+3. **Safety:** 0 lost confirmed checks across forced-kill tests at every step point (100% of runs).
 
 ## Wireframes / prototype
 
 _A visual or interactive model of your proposed solution._
 
-_[screenshot or link to your prototype]_
+Prototype: [04-roadmap/prototype.html](prototype.html). It runs the core B1a flow: entry with pre-filled checks, confirm and flag per check, complete the step, and a simulated crash that keeps confirmed checks. Light and dark themes are included.
