@@ -6,18 +6,18 @@
 
 ## Overview
 
-A/B test of a redesigned Log Compliance Checks step for RouteLogic Velocity delivery drivers. The current step takes too long and drivers drop off or work around it (texting the dispatcher, paper manifests). The test checks whether the prototype flow shortens time to complete and reduces drop-off before full development. Source material: [hypothesis and metrics](../03-analytics/hypothesis-and-metrics.md), [problem hook](../01-product-thinking/problem-hook.md), and the Module 4 prototype ([prd-and-prototype](../04-roadmap/prd-and-prototype.md)).
+A/B test of the One-Click Compliance Checklist (B1a) for RouteLogic Velocity delivery drivers. Drivers currently abandon the Log Compliance Checks step and fall back to texting the dispatcher or paper manifests. The test checks whether pre-filled, one-tap checks raise completion of that step before full rollout. Source material: [hypothesis and metrics](../03-analytics/hypothesis-and-metrics.md), [problem hook](../01-product-thinking/problem-hook.md), and the M4 PRD ([roadmap-prd-prototype](../04-roadmap/roadmap-prd-prototype.md)).
 
 ## What you're testing
 
 | Element | Detail |
 |---|---|
-| Hypothesis under test | I believe that a one-or-two-tap compliance check flow for delivery drivers will result in lower drop-off and faster completion at the Log Compliance Checks step, as measured by a 50% reduction in median time to complete that step within 30 days. We will protect Route Optimizer usage throughout the test. |
-| Experiment design (A/B, etc.) | A/B, 50/50 split (proposed). **A (control):** current Log Compliance Checks step. **B (variant):** M4 prototype flow with live-updating entry and a hard gate on checks with no route data. Held constant: Route Optimizer, the rest of the funnel, and the app release, so the step is the only change. |
-| Primary metric | Median time to complete Log Compliance Checks. Baseline 14.6 min (coordinator data). Target: −50%. Secondary: drop-off at the step, baseline 65%. |
-| Guardrail metric | Route Optimizer usage. Baseline 71% overall (drivers 72%, coordinators 85%). Boundary: must not decline from baseline. |
-| Second guardrail | Compliance step completion rate. Must not fall below 35% (the inverse of the 65% drop-off). |
-| Decision rule (ship / kill / pivot) | **Ship** if median time to complete improves by ≥ 50% at the 30-day read and Route Optimizer usage holds at ≥ 71%. **Iterate** if direction is positive but lift is below the MDE. **Kill** if the primary metric shows no improvement or moves negatively. **Pivot** to coordinator focus if the first-week driver baseline shows no meaningful gap at this step. |
+| Hypothesis under test | Based on driver interviews about the three-screen "Mark Delivered" flow and crashes, and on coordinator data showing the compliance step takes 14.6 minutes with 65% drop-off, I believe that pre-filling compliance checks from route data with one-tap confirmation will result in more delivery drivers completing the Log Compliance Checks step, as measured by a 10 percentage-point increase in completion rate (35% to 45%) within 30 days. I will protect Route Optimizer usage (71% baseline) and median time to complete the step (14.6 min), and make a go/no-go decision after 30 days. |
+| Experiment design (A/B, etc.) | A/B, 50/50 split. **A (control):** current Log Compliance Checks step, including the three-screen "Mark Delivered" flow. **B (variant):** One-Click Compliance Checklist v1 (B1a): pre-fill from route data, one tap per check, autosave on each tap, and a flag action that opens the existing exception path. |
+| Primary metric | Step completion rate. Baseline 35% (65% drop-off; coordinator data, driver baseline pending). Target: +10 pp (35% → 45%). |
+| Guardrail metric | Route Optimizer usage. Baseline 71% overall (drivers 72%, coordinators 85%). Must not fall below 71%. |
+| Second guardrail | Median time to complete Log Compliance Checks. Must not rise above the 14.6 min control median. |
+| Decision rule (ship / iterate / kill) | **Ship** if completion rate in B is at least 10 pp above A, significant at α = 0.05 (two-sided, 80% power), Route Optimizer usage stays at or above 71%, and median time in B is no higher than 14.6 min after 30 days. **Iterate** if completion rate in B is significantly higher than A but by less than 10 pp, or if the direction is positive but not significant. If completion rate is significantly higher but median time rises above 14.6 min, iterate, not ship. **Kill** if completion rate in B is no higher than A, or if Route Optimizer usage falls below 71%. |
 
 ## A/B brief
 
@@ -25,43 +25,50 @@ A/B test of a redesigned Log Compliance Checks step for RouteLogic Velocity deli
 
 | Parameter | Decision |
 |---|---|
-| Feature under test | Redesigned Log Compliance Checks step in the driver app (M4 prototype) |
+| Feature under test | One-Click Compliance Checklist v1 (B1a) |
 | Persona | Delivery drivers |
-| Expected outcome | Faster compliance logging and lower drop-off at that step |
-| Primary success metric | Median time to complete Log Compliance Checks |
-| Baseline rate | 14.6 min to complete; 65% drop-off at the step (coordinator data; driver baseline pending) |
+| Expected outcome | Higher completion at the Log Compliance Checks step (lower drop-off) |
+| Primary success metric | Step completion rate (currently 35%, the inverse of 65% drop-off) |
+| Baseline rate | 35% completion (65% drop-off); coordinator data, driver baseline pending |
 | Guardrail metric | Route Optimizer usage |
-| Guardrail boundary | No decline from 71% overall |
-| Second guardrail | Compliance step completion rate, not below 35% |
-| Minimum Detectable Effect | 50% reduction in median time to complete |
-| Sample size per arm | **TBD.** Needs driver-level standard deviation of time to complete and the number of drivers reaching the step per day |
-| Traffic split | 50/50 (proposed) |
-| Test duration | 30 days; read date fixed at end of day 30 |
-| Significance threshold | α = 0.05, 80% power (conventional defaults; to confirm) |
+| Guardrail boundary | Must not fall below 71% overall |
+| Second guardrail | Median time to complete Log Compliance Checks; must not rise above the 14.6 min control median |
+| Minimum Detectable Effect | +10 pp in completion rate (35% → 45%); a smaller lift is "iterate" |
+| Sample size per arm | 373 (two-proportion test, 65% → 55% drop-off, equivalent to 35% → 45% completion; two-sided, α = 0.05, 80% power) |
+| Traffic split | 50/50 |
+| Test duration | 30 days, matching the repo's go/no-go window |
+| Significance threshold | α = 0.05 (two-sided), 80% power (conventional defaults; to confirm) |
 
 ### Control vs. Variant
 
-- **Control (A):** current Log Compliance Checks step.
-- **Variant (B):** M4 prototype flow (one-or-two-tap entry, live-updating Confirm, hard gate on checks with no route data).
-- **Held constant (isolation check):** Route Optimizer, the rest of the funnel, and the app release.
+- **Control (A):** The current Log Compliance Checks step, including the three-screen "Mark Delivered" flow. Drivers reach it from the route, and progress is lost if the app crashes (per the M4 PRD).
+- **Variant (B):** One-Click Compliance Checklist v1 (B1a): checks pre-filled from route data, one tap to confirm each check, autosave on each tap, and a flag action that opens the existing exception path.
+- **Held constant (isolation check):**
+  - Route Optimizer, with no changes to the module
+  - The rest of the funnel outside the compliance step
+  - The app release, the same build for both arms
+  - QW1 (the compliance shortcut from the route card), held out of both arms for the full test
+  - App version, recommendation engine, notifications, and onboarding: **to confirm before launch**, since the repo doesn't document them
 
 ### Hypothesis
 
-> I believe that a one-or-two-tap compliance check flow for delivery drivers will result in lower drop-off and faster completion at the Log Compliance Checks step, as measured by a 50% reduction in median time to complete that step within 30 days. We will protect Route Optimizer usage throughout the test.
+> Based on driver interviews about the three-screen "Mark Delivered" flow and crashes, and on coordinator data showing the compliance step takes 14.6 minutes with 65% drop-off, I believe that pre-filling compliance checks from route data with one-tap confirmation will result in more delivery drivers completing the Log Compliance Checks step, as measured by a 10 percentage-point increase in completion rate (35% to 45%) within 30 days. I will protect Route Optimizer usage (71% baseline) and median time to complete the step (14.6 min), and make a go/no-go decision after 30 days.
 
 ### Shipping criteria
 
-> We will **ship** if median time to complete improves by ≥ 50% at the 30-day read, and Route Optimizer usage does not fall below 71% after 30 days.
-> We will **iterate** if direction is positive but lift is below the MDE.
-> We will **kill** if the primary metric shows no improvement or moves negatively.
-> The read date is fixed at the end of day 30. No results reviewed before this date.
+> We will **ship** if completion rate in B is at least 10 pp above A, significant at α = 0.05 (two-sided, 80% power), Route Optimizer usage stays at or above 71%, and median time to complete in B is no higher than the 14.6 min control median after 30 days.
+> We will **iterate** if completion rate in B is significantly higher than A but by less than 10 pp, or if the direction is positive but not significant. If completion rate is significantly higher but median time rises above 14.6 min, we will iterate, not ship.
+> We will **kill** if completion rate in B is no higher than A, or if Route Optimizer usage falls below 71%.
+> The read date is fixed at the end of day 30, and no results are reviewed before then.
 
 ### Open items before launch
 
-1. **Driver baseline.** The 14.6 min and 65% figures are coordinator data. Pull the driver baseline for time to complete and step drop-off in week one. If drivers show no meaningful gap, the driver hypothesis is not supported and the decision rule pivots to coordinators.
-2. **Sample size.** Compute once driver variance and daily volume are known.
-3. **Significance and split.** α, power, and the 50/50 split are defaults, not yet agreed.
+1. **Driver baseline.** The 14.6 min and 65% figures are coordinator data. Pull the driver baseline for completion rate and time to complete in week one. If drivers show no meaningful gap at this step, the driver hypothesis is not supported and the decision rule pivots to coordinators.
+2. **Timing.** The PRD has B1a live in all three pilot accounts by end of week 3, with weeks 1–2 for baseline collection. A 30-day window starting at go-live doesn't fit that timeline. Decide the test window before launch.
+3. **Route Optimizer tolerance.** "No decline" will trigger on normal noise. Agree on a tolerance before launch.
+4. **Isolation items.** Confirm app version, recommendation engine, notifications, and onboarding are identical across both arms.
+5. **Autosave.** Autosave is part of B, so any crash-related change is mixed into the completion result. Either note this in the analysis or split autosave into a separate test.
 
 ## Findings & decision _(after running it)_
 
-_Not yet run. Fill in after the 30-day read. Do not review results before the read date._
+_Not yet run. Fill in after the read date. Do not review results before the read date._

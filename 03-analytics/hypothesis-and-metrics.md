@@ -6,13 +6,14 @@
 
 ## Finalized product hypothesis
 
-> Based on drivers' and coordinators' feedback about in-app friction — critical actions such as marking a delivery complete are buried behind too many taps and screens, and the app crashes mid-route and loses data, which drivers work around by texting the dispatcher, keeping paper manifests, and calling the office — and on coordinator data for the Compliance Checks step (14.6 min vs. a 3-min benchmark, the primary driver of the ~31 min/day of wasted time in the NPS data), I believe that improving the compliance and reporting experience for delivery drivers will result in lower drop-off at the Log Compliance Checks step and greater in-product feature use across the funnel, as measured by a 50% reduction in time to complete the compliance step. I will protect Route Optimizer usage and make a go/no-go decision after 30 days.
+> Based on driver interviews about the three-screen "Mark Delivered" flow and crashes, and on coordinator data showing the compliance step takes 14.6 minutes with 65% drop-off, I believe that pre-filling compliance checks from route data with one-tap confirmation will result in more delivery drivers completing the Log Compliance Checks step, as measured by a 10 percentage-point increase in completion rate (35% to 45%) within 30 days. I will protect Route Optimizer usage (71% baseline) and median time to complete the step (14.6 min), and make a go/no-go decision after 30 days.
 
 ## Success metrics
 
 | Metric | Type | Target | Why it matters |
 |---|---|---|---|
-| Drop-off at Log Compliance Checks, and time to complete that step | Leading indicator (primary) | Time to complete: −50% from 14.6 min baseline. Drop-off: 65% at the Log Compliance Checks step | Shows whether the friction point is closing before reporting, where drivers currently drop off |
+| Step completion rate at Log Compliance Checks (inverse of 65% drop-off) | Leading indicator (primary) | +10 pp: 35% → 45% | Shows whether more drivers finish the step instead of abandoning it for texts or paper |
+| Median time to complete Log Compliance Checks | Guardrail | Must not rise above 14.6 min (coordinator baseline) | Confirms the faster flow does not slow down drivers who finish |
 | File Daily Report usage | North-star | 18% → 35% | Measures whether drivers switch from workarounds to in-product reporting, which is the behaviour change the hypothesis predicts |
 | Route Optimizer usage | Guardrail | No decline from baseline: 71% overall (drivers 72%, coordinators 85%) | Protects the existing base; a drop would mean customers are leaving before the friction point |
 
