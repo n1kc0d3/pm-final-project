@@ -12,7 +12,7 @@ A/B test of the One-Click Compliance Checklist (B1a) for RouteLogic Velocity del
 
 | Element | Detail |
 |---|---|
-| Hypothesis under test | Based on driver interviews about the three-screen "Mark Delivered" flow and crashes, and on coordinator data showing the compliance step takes 14.6 minutes with 65% drop-off, I believe that pre-filling compliance checks from route data with one-tap confirmation will result in more delivery drivers completing the Log Compliance Checks step, as measured by a 10 percentage-point increase in completion rate (35% to 45%) within 30 days. I will protect Route Optimizer usage (71% baseline) and median time to complete the step (14.6 min), and make a go/no-go decision after 30 days. |
+| Hypothesis under test | I believe that the One-Click Compliance Checklist (B1a) for delivery drivers will result in higher completion of the Log Compliance Checks step, as measured by a +10 percentage-point change (35% to 45%) in step completion rate within 30 days. We will protect Route Optimizer usage throughout the test. |
 | Experiment design (A/B, etc.) | A/B, 50/50 split. **A (control):** current Log Compliance Checks step, including the three-screen "Mark Delivered" flow. **B (variant):** One-Click Compliance Checklist v1 (B1a): pre-fill from route data, one tap per check, autosave on each tap, and a flag action that opens the existing exception path. |
 | Primary metric | Step completion rate. Baseline 35% (65% drop-off; coordinator data, driver baseline pending). Target: +10 pp (35% → 45%). |
 | Guardrail metric | Route Optimizer usage. Baseline 71% overall (drivers 72%, coordinators 85%). Must not fall below 71%. |
@@ -52,7 +52,7 @@ A/B test of the One-Click Compliance Checklist (B1a) for RouteLogic Velocity del
 
 ### Hypothesis
 
-> Based on driver interviews about the three-screen "Mark Delivered" flow and crashes, and on coordinator data showing the compliance step takes 14.6 minutes with 65% drop-off, I believe that pre-filling compliance checks from route data with one-tap confirmation will result in more delivery drivers completing the Log Compliance Checks step, as measured by a 10 percentage-point increase in completion rate (35% to 45%) within 30 days. I will protect Route Optimizer usage (71% baseline) and median time to complete the step (14.6 min), and make a go/no-go decision after 30 days.
+> I believe that the One-Click Compliance Checklist (B1a) for delivery drivers will result in higher completion of the Log Compliance Checks step, as measured by a +10 percentage-point change (35% to 45%) in step completion rate within 30 days. We will protect Route Optimizer usage throughout the test.
 
 ### Shipping criteria
 
